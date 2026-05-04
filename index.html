@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tom Woods — Product · Growth · Commercial</title>
+    <meta name="description" content="Tom Woods — cross-functional product and commercial leader. Built £0 to £8M ARR, CPO and Chief of Staff at Cord.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --cream:  #F5F0E8;
+            --ink:    #1A1A18;
+            --terra:  #C84B2F;
+            --grey:   #6B6B60;
+            --border: #E8E2D6;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            background: var(--cream);
+            color: var(--ink);
+            line-height: 1.6;
+        }
+
+        /* ─── NAV ─── */
+        nav {
+            position: fixed;
+            inset: 0 0 auto 0;
+            z-index: 100;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 56px;
+            background: rgba(245, 240, 232, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            text-decoration: none;
+            color: var(--ink);
+        }
+
+        .nav-logo img {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid var(--border);
+            background: #2e2e2b;
+        }
+
+        .nav-logo-name {
+            font-family: 'DM Serif Display', serif;
+            font-size: 17px;
+            letter-spacing: -0.01em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--grey);
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 0.015em;
+            transition: color 0.18s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active { color: var(--ink); }
+
+        /* ─── HERO ─── */
+        #hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            margin-top: 64px;
+            align-items: start;
+        }
+
+        .hero-left {
+            min-height: calc(100vh - 64px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 64px 80px 56px;
+        }
+
+        .hero-right {
+            background: var(--ink);
+            position: sticky;
+            top: 64px;
+            height: calc(100vh - 64px);
+            overflow-y: auto;
+            padding: 64px 52px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(245,240,232,0.1) transparent;
+        }
+
+        .hero-right::-webkit-scrollbar { width: 4px; }
+        .hero-right::-webkit-scrollbar-track { background: transparent; }
+        .hero-right::-webkit-scrollbar-thumb { background: rgba(245,240,232,0.12); border-radius: 2px; }
+
+        .hero-label {
+            font-size: 10.5px;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            color: var(--terra);
+            text-transform: uppercase;
+            margin-bottom: 28px;
+        }
+
+        h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(38px, 4.5vw, 62px);
+            line-height: 1.08;
+            letter-spacing: -0.025em;
+            color: var(--ink);
+            margin-bottom: 24px;
+        }
+
+        h1 em {
+            font-style: italic;
+            color: var(--terra);
+        }
+
+        .hero-summary {
+            font-size: 16.5px;
+            font-weight: 300;
+            color: var(--grey);
+            line-height: 1.72;
+            max-width: 460px;
+            margin-bottom: 40px;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            margin-bottom: 52px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--ink);
+            color: var(--cream);
+            text-decoration: none;
+            padding: 13px 26px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            transition: background 0.18s, transform 0.15s;
+        }
+
+        .btn-primary:hover {
+            background: #2d2d2a;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            color: var(--ink);
+            text-decoration: underline;
+            text-underline-offset: 5px;
+            font-size: 14px;
+            font-weight: 400;
+            transition: color 0.18s;
+        }
+
+        .btn-secondary:hover { color: var(--terra); }
+
+        .hero-divider {
+            width: 100%;
+            height: 1px;
+            background: var(--border);
+            margin-bottom: 40px;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px 40px;
+        }
+
+        .metric-from-to {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--terra);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+
+        .metric-name {
+            font-family: 'DM Serif Display', serif;
+            font-size: 22px;
+            letter-spacing: -0.015em;
+            color: var(--ink);
+            margin-bottom: 3px;
+            line-height: 1.15;
+        }
+
+        .metric-desc {
+            font-size: 12.5px;
+            font-weight: 300;
+            color: var(--grey);
+        }
+
+        /* ─── TIMELINE ─── */
+        .timeline-header {
+            font-size: 10.5px;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            color: rgba(245,240,232,0.3);
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 26px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            bottom: 10px;
+            width: 1px;
+            background: rgba(245,240,232,0.1);
+        }
+
+        .tl-item {
+            position: relative;
+            margin-bottom: 28px;
+        }
+
+        .tl-item:last-child { margin-bottom: 0; }
+
+        .tl-dot {
+            position: absolute;
+            left: -30px;
+            top: 8px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(245,240,232,0.18);
+            border: 1.5px solid rgba(245,240,232,0.16);
+        }
+
+        .tl-item.callout .tl-dot {
+            width: 10px;
+            height: 10px;
+            left: -31px;
+            top: 7px;
+            background: var(--terra);
+            border: none;
+            box-shadow: 0 0 0 3px rgba(200,75,47,0.22), 0 0 14px rgba(200,75,47,0.35);
+        }
+
+        .tl-promoted-tag {
+            display: inline-block;
+            font-size: 9.5px;
+            font-weight: 500;
+            color: var(--terra);
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .tl-year {
+            font-size: 10.5px;
+            font-weight: 500;
+            color: rgba(245,240,232,0.35);
+            letter-spacing: 0.06em;
+            margin-bottom: 3px;
+        }
+
+        .tl-item.callout .tl-year {
+            color: var(--terra);
+            margin-bottom: 4px;
+        }
+
+        .tl-title {
+            font-size: 13.5px;
+            font-weight: 400;
+            color: rgba(245,240,232,0.88);
+            line-height: 1.4;
+            margin-bottom: 3px;
+        }
+
+        .tl-item.callout .tl-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 21px;
+            color: #F5F0E8;
+            letter-spacing: -0.015em;
+            line-height: 1.15;
+        }
+
+        .tl-detail {
+            font-size: 12px;
+            font-weight: 300;
+            color: rgba(245,240,232,0.4);
+            line-height: 1.55;
+        }
+
+        /* ─── SHARED SECTION STYLES ─── */
+        .section-label {
+            font-size: 10.5px;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            color: var(--terra);
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(26px, 3vw, 40px);
+            line-height: 1.13;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+            margin-bottom: 22px;
+        }
+
+        /* ─── ABOUT ─── */
+        #about {
+            padding: 120px 56px;
+        }
+
+        .about-inner {
+            max-width: 1160px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .about-body p {
+            font-size: 15.5px;
+            font-weight: 300;
+            color: var(--grey);
+            line-height: 1.78;
+            margin-bottom: 16px;
+        }
+
+        .about-body p:last-child { margin-bottom: 0; }
+
+        .pillars {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .pillar {
+            padding: 22px 26px;
+            border-left: 3px solid var(--terra);
+            background: #fff;
+        }
+
+        .pillar-name {
+            font-family: 'DM Serif Display', serif;
+            font-size: 18px;
+            color: var(--ink);
+            margin-bottom: 7px;
+        }
+
+        .pillar-text {
+            font-size: 13.5px;
+            font-weight: 300;
+            color: var(--grey);
+            line-height: 1.62;
+        }
+
+        /* ─── PROJECTS ─── */
+        #projects {
+            padding: 120px 56px;
+            background: #EDE8DC;
+        }
+
+        .projects-inner {
+            max-width: 1160px;
+            margin: 0 auto;
+        }
+
+        .projects-header { margin-bottom: 48px; }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .project-card {
+            background: #fff;
+            padding: 30px;
+            text-decoration: none;
+            color: var(--ink);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border);
+            transition: background 0.22s, color 0.22s, transform 0.18s, border-color 0.22s;
+        }
+
+        .project-card:hover {
+            background: var(--ink);
+            color: var(--cream);
+            transform: translateY(-3px);
+            border-color: var(--ink);
+        }
+
+        .project-cat {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            color: var(--terra);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            transition: color 0.22s;
+        }
+
+        .project-card:hover .project-cat { color: rgba(245,240,232,0.4); }
+
+        .project-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 19px;
+            line-height: 1.25;
+            margin-bottom: 12px;
+            flex: 1;
+        }
+
+        .project-desc {
+            font-size: 13.5px;
+            font-weight: 300;
+            color: var(--grey);
+            line-height: 1.6;
+            margin-bottom: 24px;
+            transition: color 0.22s;
+        }
+
+        .project-card:hover .project-desc { color: rgba(245,240,232,0.55); }
+
+        .project-arrow {
+            font-size: 17px;
+            color: var(--ink);
+            transition: color 0.22s, transform 0.18s;
+            display: inline-block;
+        }
+
+        .project-card:hover .project-arrow {
+            color: var(--terra);
+            transform: translateX(3px);
+        }
+
+        /* ─── CV ─── */
+        #cv {
+            padding: 120px 56px;
+        }
+
+        .cv-inner {
+            max-width: 1160px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .cv-left p {
+            font-size: 15.5px;
+            font-weight: 300;
+            color: var(--grey);
+            line-height: 1.75;
+            margin-bottom: 32px;
+        }
+
+        .cv-rows { }
+
+        .cv-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 24px;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cv-row:first-child { border-top: 1px solid var(--border); }
+
+        .cv-row-label {
+            font-size: 10.5px;
+            font-weight: 500;
+            letter-spacing: 0.09em;
+            color: var(--grey);
+            text-transform: uppercase;
+            flex-shrink: 0;
+            padding-top: 1px;
+        }
+
+        .cv-row-value {
+            font-size: 14.5px;
+            font-weight: 400;
+            color: var(--ink);
+            text-align: right;
+            line-height: 1.4;
+        }
+
+        /* ─── CONTACT ─── */
+        #contact {
+            background: var(--ink);
+            padding: 120px 56px;
+        }
+
+        .contact-inner {
+            max-width: 1160px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        #contact h2 { color: #F5F0E8; }
+        #contact .section-label { color: rgba(200,75,47,0.75); }
+
+        .contact-links { }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(245,240,232,0.09);
+            text-decoration: none;
+            color: #F5F0E8;
+            transition: color 0.18s;
+            gap: 16px;
+        }
+
+        .contact-link:first-child { border-top: 1px solid rgba(245,240,232,0.09); }
+        .contact-link:hover { color: var(--terra); }
+
+        .contact-link-inner { flex: 1; }
+
+        .contact-link-type {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: rgba(245,240,232,0.3);
+            margin-bottom: 3px;
+        }
+
+        .contact-link-val {
+            font-size: 15px;
+            font-weight: 300;
+        }
+
+        .contact-arrow {
+            font-size: 18px;
+            opacity: 0.35;
+            transition: opacity 0.18s, transform 0.18s;
+            flex-shrink: 0;
+        }
+
+        .contact-link:hover .contact-arrow {
+            opacity: 1;
+            transform: translateX(4px);
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: #111110;
+            padding: 24px 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-name {
+            font-family: 'DM Serif Display', serif;
+            font-size: 14px;
+            color: rgba(245,240,232,0.38);
+        }
+
+        .footer-tagline {
+            font-size: 11.5px;
+            font-weight: 400;
+            color: rgba(245,240,232,0.22);
+            letter-spacing: 0.07em;
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 960px) {
+            nav { padding: 0 28px; }
+
+            #hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-left {
+                min-height: unset;
+                padding: 60px 28px;
+            }
+
+            .hero-right {
+                position: static;
+                height: auto;
+                max-height: none;
+                padding: 60px 28px;
+            }
+
+            .about-inner,
+            .cv-inner,
+            .contact-inner {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            #about, #projects, #cv, #contact { padding: 80px 28px; }
+
+            .projects-grid { grid-template-columns: 1fr 1fr; }
+
+            footer { padding: 22px 28px; }
+        }
+
+        @media (max-width: 580px) {
+            nav { padding: 0 20px; }
+            .nav-links { gap: 20px; }
+
+            .hero-left { padding: 48px 20px; }
+            .hero-right { padding: 48px 20px; }
+
+            h1 { font-size: 36px; }
+            .metrics-grid { grid-template-columns: 1fr 1fr; gap: 20px 24px; }
+
+            .projects-grid { grid-template-columns: 1fr; }
+
+            .hero-ctas { flex-direction: column; align-items: flex-start; gap: 16px; }
+
+            #about, #projects, #cv, #contact { padding: 64px 20px; }
+
+            footer { flex-direction: column; gap: 6px; text-align: center; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="site-nav">
+    <a href="#" class="nav-logo">
+        <img src="images/tom.jpg" alt="Tom Woods" onerror="this.style.display='none'">
+        <span class="nav-logo-name">Tom Woods</span>
+    </a>
+    <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#cv">CV</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+
+    <!-- LEFT -->
+    <div class="hero-left">
+        <p class="hero-label">Product · Growth · Commercial</p>
+        <h1>Building things<br>that <em>scale.</em></h1>
+        <p class="hero-summary">I've spent a decade turning early-stage products into scalable businesses — from closing the first £20K MRR to owning the roadmap that drove £8M ARR. I work across product, growth, commercial and customer success.</p>
+
+        <div class="hero-ctas">
+            <a href="#projects" class="btn-primary">See my work</a>
+            <a href="assets/tom-woods-cv.pdf" class="btn-secondary" download>Download CV</a>
+        </div>
+
+        <div class="hero-divider"></div>
+
+        <div class="metrics-grid">
+            <div class="metric">
+                <p class="metric-from-to">£0 → £8M</p>
+                <p class="metric-name">ARR</p>
+                <p class="metric-desc">Revenue built from scratch</p>
+            </div>
+            <div class="metric">
+                <p class="metric-from-to">0 → 800+</p>
+                <p class="metric-name">B2B customers</p>
+                <p class="metric-desc">Businesses onboarded</p>
+            </div>
+            <div class="metric">
+                <p class="metric-from-to">50% → 25%</p>
+                <p class="metric-name">Churn reduction</p>
+                <p class="metric-desc">Annual churn halved</p>
+            </div>
+            <div class="metric">
+                <p class="metric-from-to">0 → 500K</p>
+                <p class="metric-name">B2C users</p>
+                <p class="metric-desc">Consumer users reached</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT — TIMELINE -->
+    <div class="hero-right">
+        <p class="timeline-header">Career</p>
+        <div class="timeline">
+
+            <div class="tl-item">
+                <div class="tl-dot"></div>
+                <p class="tl-year">2013</p>
+                <p class="tl-title">Graduated UCL</p>
+                <p class="tl-detail">BA Hons History, 2:1</p>
+            </div>
+
+            <div class="tl-item">
+                <div class="tl-dot"></div>
+                <p class="tl-year">2014</p>
+                <p class="tl-title">The Oho Group — Principal Consultant</p>
+                <p class="tl-detail">Built a new division to £600K gross profit. 75% personally generated.</p>
+            </div>
+
+            <div class="tl-item">
+                <div class="tl-dot"></div>
+                <p class="tl-year">2017</p>
+                <p class="tl-title">Joined Cord as Head of Growth</p>
+                <p class="tl-detail">Closed the first £20K MRR personally. Built automated sales workflows and the first sales team.</p>
+            </div>
+
+            <div class="tl-item">
+                <div class="tl-dot"></div>
+                <p class="tl-promoted-tag">↑ Promoted</p>
+                <p class="tl-year">2019</p>
+                <p class="tl-title">Head of Product &amp; Customer Experience</p>
+                <p class="tl-detail">Owned Product and Customer Success. Cut churn from 50% to 25% through a cross-functional adoption programme.</p>
+            </div>
+
+            <div class="tl-item callout">
+                <div class="tl-dot"></div>
+                <p class="tl-year">2020</p>
+                <p class="tl-title">£1M ARR — 12 headcount</p>
+            </div>
+
+            <div class="tl-item">
+                <div class="tl-dot"></div>
+                <p class="tl-promoted-tag">↑ Promoted</p>
+                <p class="tl-year">2021</p>
+                <p class="tl-title">CPO &amp; Chief of Staff</p>
+                <p class="tl-detail">Built the methodology and drove the features that moved the key metrics.</p>
+            </div>
+
+            <div class="tl-item">
+                <div class="tl-dot"></div>
+                <p class="tl-year">2021</p>
+                <p class="tl-title">US Expansion</p>
+                <p class="tl-detail">Owned strategy and GTM. $500K ARR in 4 months.</p>
+            </div>
+
+            <div class="tl-item callout">
+                <div class="tl-dot"></div>
+                <p class="tl-year">2022</p>
+                <p class="tl-title">£8M ARR — 50 headcount</p>
+            </div>
+
+            <div class="tl-item">
+                <div class="tl-dot"></div>
+                <p class="tl-year">2025</p>
+                <p class="tl-title">AI Pivot</p>
+                <p class="tl-detail">Company-wide AI sprints cutting ~£300K in annual outsourced costs.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+    <div class="about-inner">
+        <div class="about-body">
+            <p class="section-label">About</p>
+            <h2>Cross-functional leader anchored to revenue.</h2>
+            <p>I've worked across every layer of an early-stage B2B SaaS company — selling the first customers, hiring the first team, building the product roadmap, and owning the numbers. I don't separate strategy from execution.</p>
+            <p>My background spans recruitment, product management, customer success and commercial leadership. I've learned that durable growth comes from fixing the things that cause churn, not just adding more at the top.</p>
+        </div>
+        <div class="pillars">
+            <div class="pillar">
+                <p class="pillar-name">Founder mode leadership</p>
+                <p class="pillar-text">Comfortable operating across functions without a clean remit. I've owned product, growth, CS and commercial simultaneously — and built the systems to scale each one.</p>
+            </div>
+            <div class="pillar">
+                <p class="pillar-name">Commercial and revenue growth</p>
+                <p class="pillar-text">From cold outbound to structured sales workflows. I closed the first MRR, built the first sales team, and own the number I'm accountable for.</p>
+            </div>
+            <div class="pillar">
+                <p class="pillar-name">Outcomes and evidence</p>
+                <p class="pillar-text">I anchor everything to measurable results. The churn reduction, the ARR milestones, the headcount growth — all derived from specific interventions, not just tenure.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ PROJECTS ═══ -->
+<section id="projects">
+    <div class="projects-inner">
+        <div class="projects-header">
+            <p class="section-label">Projects</p>
+            <h2>Work in detail.</h2>
+        </div>
+        <div class="projects-grid">
+
+            <a href="projects/agentic-workflow.html" class="project-card">
+                <p class="project-cat">Automation</p>
+                <p class="project-title">Building an agentic workflow for Cord</p>
+                <p class="project-desc">Designing and deploying an AI agent pipeline to automate high-volume, repeatable operations.</p>
+                <span class="project-arrow">→</span>
+            </a>
+
+            <a href="projects/okr-system.html" class="project-card">
+                <p class="project-cat">Operations</p>
+                <p class="project-title">Building a company-wide OKR system</p>
+                <p class="project-desc">Designing the methodology, tooling and cadence for a 50-person organisation to move in one direction.</p>
+                <span class="project-arrow">→</span>
+            </a>
+
+            <a href="projects/growth-job-search.html" class="project-card">
+                <p class="project-cat">Growth</p>
+                <p class="project-title">Applying a growth process to finding work</p>
+                <p class="project-desc">Running a structured, data-driven job search the same way I'd run a growth channel — with a funnel, hypotheses and weekly iteration.</p>
+                <span class="project-arrow">→</span>
+            </a>
+
+            <a href="projects/outcome-product-team.html" class="project-card">
+                <p class="project-cat">Product</p>
+                <p class="project-title">Running an outcome-focused product team</p>
+                <p class="project-desc">Shifting a feature-delivery team to one organised around outcomes — metrics, discovery and a clear link to revenue.</p>
+                <span class="project-arrow">→</span>
+            </a>
+
+            <a href="projects/churn-reduction.html" class="project-card">
+                <p class="project-cat">Retention</p>
+                <p class="project-title">Reducing churn through product adoption</p>
+                <p class="project-desc">How a cross-functional adoption programme cut annual churn from 50% to 25% over eighteen months.</p>
+                <span class="project-arrow">→</span>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- ═══ CV ═══ -->
+<section id="cv">
+    <div class="cv-inner">
+        <div class="cv-left">
+            <p class="section-label">CV</p>
+            <h2>From first sale to CPO and Chief of Staff. The full record.</h2>
+            <p>A decade of building in B2B SaaS — across product, growth, customer success and commercial. Every role grounded in metrics, every promotion earned from results.</p>
+            <a href="assets/tom-woods-cv.pdf" class="btn-primary" download>Download CV</a>
+        </div>
+        <div class="cv-rows">
+            <div class="cv-row">
+                <span class="cv-row-label">Most recent role</span>
+                <span class="cv-row-value">CPO &amp; Chief of Staff, Cord</span>
+            </div>
+            <div class="cv-row">
+                <span class="cv-row-label">Functions owned</span>
+                <span class="cv-row-value">Product, Growth, Customer Success, Commercial</span>
+            </div>
+            <div class="cv-row">
+                <span class="cv-row-label">Looking for</span>
+                <span class="cv-row-value">Senior roles in product, growth or commercial leadership</span>
+            </div>
+            <div class="cv-row">
+                <span class="cv-row-label">Based</span>
+                <span class="cv-row-value">London, UK</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+    <div class="contact-inner">
+        <div>
+            <p class="section-label">Contact</p>
+            <h2>Open to senior roles in product, growth and commercial leadership.</h2>
+        </div>
+        <div class="contact-links">
+            <a href="mailto:tom_woods@live.co.uk" class="contact-link">
+                <div class="contact-link-inner">
+                    <p class="contact-link-type">Email</p>
+                    <p class="contact-link-val">tom_woods@live.co.uk</p>
+                </div>
+                <span class="contact-arrow">→</span>
+            </a>
+            <a href="https://www.linkedin.com/in/tom-woods-09335980/" target="_blank" rel="noopener noreferrer" class="contact-link">
+                <div class="contact-link-inner">
+                    <p class="contact-link-type">LinkedIn</p>
+                    <p class="contact-link-val">linkedin.com/in/tom-woods-09335980</p>
+                </div>
+                <span class="contact-arrow">→</span>
+            </a>
+            <a href="assets/tom-woods-cv.pdf" class="contact-link" download>
+                <div class="contact-link-inner">
+                    <p class="contact-link-type">CV</p>
+                    <p class="contact-link-val">Download CV</p>
+                </div>
+                <span class="contact-arrow">↓</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+    <span class="footer-name">Tom Woods · tomwoods.me</span>
+    <span class="footer-tagline">Product · Growth · Commercial</span>
+</footer>
+
+<script>
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const target = document.querySelector(a.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+
+    // Active nav highlight on scroll
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const sections = document.querySelectorAll('section[id]');
+
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                navLinks.forEach(a => {
+                    a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+                });
+            }
+        });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+
+    sections.forEach(s => io.observe(s));
+</script>
+</body>
+</html>

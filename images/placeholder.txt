@@ -1,0 +1,4 @@
+Place tom.jpg here.
+
+Recommended: square photo, minimum 200×200px.
+The nav uses it as a 34×34px circle, so clear framing at small sizes matters.
