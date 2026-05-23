@@ -224,7 +224,7 @@
             color: var(--grey);
         }
 
-        /* ─── TIMELINE ─── */
+        /* ─── CAREER PANEL ─── */
         .timeline-header {
             font-size: 10.5px;
             font-weight: 500;
@@ -234,93 +234,46 @@
             margin-bottom: 40px;
         }
 
-        .timeline {
-            position: relative;
-            padding-left: 26px;
+        .role-list {
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
         }
 
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 10px;
-            bottom: 10px;
-            width: 1px;
-            background: rgba(245,240,232,0.1);
-        }
-
-        .tl-item {
-            position: relative;
-            margin-bottom: 28px;
-        }
-
-        .tl-item:last-child { margin-bottom: 0; }
-
-        .tl-dot {
-            position: absolute;
-            left: -30px;
-            top: 8px;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: rgba(245,240,232,0.18);
-            border: 1.5px solid rgba(245,240,232,0.16);
-        }
-
-        .tl-item.callout .tl-dot {
-            width: 10px;
-            height: 10px;
-            left: -31px;
-            top: 7px;
-            background: var(--terra);
-            border: none;
-            box-shadow: 0 0 0 3px rgba(200,75,47,0.22), 0 0 14px rgba(200,75,47,0.35);
-        }
-
-        .tl-promoted-tag {
-            display: inline-block;
-            font-size: 9.5px;
-            font-weight: 500;
-            color: var(--terra);
-            letter-spacing: 0.07em;
-            text-transform: uppercase;
-            margin-bottom: 2px;
-        }
-
-        .tl-year {
-            font-size: 10.5px;
-            font-weight: 500;
-            color: rgba(245,240,232,0.35);
-            letter-spacing: 0.06em;
-            margin-bottom: 3px;
-        }
-
-        .tl-item.callout .tl-year {
-            color: var(--terra);
-            margin-bottom: 4px;
-        }
-
-        .tl-title {
-            font-size: 13.5px;
-            font-weight: 400;
-            color: rgba(245,240,232,0.88);
-            line-height: 1.4;
-            margin-bottom: 3px;
-        }
-
-        .tl-item.callout .tl-title {
+        .role-title {
             font-family: 'DM Serif Display', serif;
-            font-size: 21px;
+            font-size: 20px;
             color: #F5F0E8;
             letter-spacing: -0.015em;
-            line-height: 1.15;
+            line-height: 1.2;
+            margin-bottom: 6px;
         }
 
-        .tl-detail {
-            font-size: 12px;
+        .role-meta {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.11em;
+            color: var(--terra);
+            text-transform: uppercase;
+            margin-bottom: 13px;
+        }
+
+        .role-item:last-child .role-meta {
+            margin-bottom: 0;
+        }
+
+        .role-bullets {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .role-bullets li {
+            font-size: 12.5px;
             font-weight: 300;
-            color: rgba(245,240,232,0.4);
-            line-height: 1.55;
+            color: rgba(245,240,232,0.45);
+            line-height: 1.5;
         }
 
         /* ─── SHARED SECTION STYLES ─── */
@@ -720,72 +673,56 @@
         </div>
     </div>
 
-    <!-- RIGHT — TIMELINE -->
+    <!-- RIGHT — CAREER -->
     <div class="hero-right">
         <p class="timeline-header">Career</p>
-        <div class="timeline">
+        <div class="role-list">
 
-            <div class="tl-item">
-                <div class="tl-dot"></div>
-                <p class="tl-year">2013</p>
-                <p class="tl-title">Graduated UCL</p>
-                <p class="tl-detail">BA Hons History, 2:1</p>
+            <div class="role-item">
+                <p class="role-title">CPO &amp; Chief of Staff</p>
+                <p class="role-meta">Cord · 2021–Present</p>
+                <ul class="role-bullets">
+                    <li>→ Grew Cord to £8M ARR · 50 headcount at peak</li>
+                    <li>→ Owned AI product strategy &amp; releases · Doubled user outcomes</li>
+                    <li>→ Owned pricing strategy · Increased avg LTV by 2x</li>
+                    <li>→ Owned US expansion · $500K ARR in 4 months</li>
+                    <li>→ Owned internal AI automations · ~£300K costs cut</li>
+                    <li>→ Built company-wide OKR system</li>
+                    <li>→ Owned product positioning and marketing</li>
+                </ul>
             </div>
 
-            <div class="tl-item">
-                <div class="tl-dot"></div>
-                <p class="tl-year">2014</p>
-                <p class="tl-title">The Oho Group — Principal Consultant</p>
-                <p class="tl-detail">Built a new division to £600K gross profit. 75% personally generated.</p>
+            <div class="role-item">
+                <p class="role-title">Head of Product &amp; Customer Experience</p>
+                <p class="role-meta">Cord · 2019–2021</p>
+                <ul class="role-bullets">
+                    <li>→ Grew to £1M ARR · 12 headcount</li>
+                    <li>→ Owned cross-functional retention project · Reduced churn by 30%</li>
+                    <li>→ Built initial PMF framework · Increased PMF score by 50%</li>
+                </ul>
             </div>
 
-            <div class="tl-item">
-                <div class="tl-dot"></div>
-                <p class="tl-year">2017</p>
-                <p class="tl-title">Joined Cord as Head of Growth</p>
-                <p class="tl-detail">Closed the first £20K MRR personally. Built automated sales workflows and the first sales team.</p>
+            <div class="role-item">
+                <p class="role-title">Head of Growth</p>
+                <p class="role-meta">Cord · 2017–2019</p>
+                <ul class="role-bullets">
+                    <li>→ Closed first £250K in revenue personally</li>
+                    <li>→ Built automated sales workflows and scaled early team</li>
+                </ul>
             </div>
 
-            <div class="tl-item">
-                <div class="tl-dot"></div>
-                <p class="tl-promoted-tag">↑ Promoted</p>
-                <p class="tl-year">2019</p>
-                <p class="tl-title">Head of Product &amp; Customer Experience</p>
-                <p class="tl-detail">Owned Product and Customer Success. Cut churn from 50% to 25% through a cross-functional adoption programme.</p>
+            <div class="role-item">
+                <p class="role-title">Principal Consultant</p>
+                <p class="role-meta">The Oho Group · 2014–2017</p>
+                <ul class="role-bullets">
+                    <li>→ Built new division to £600K gross profit</li>
+                    <li>→ 75% personally generated</li>
+                </ul>
             </div>
 
-            <div class="tl-item callout">
-                <div class="tl-dot"></div>
-                <p class="tl-year">2020</p>
-                <p class="tl-title">£1M ARR — 12 headcount</p>
-            </div>
-
-            <div class="tl-item">
-                <div class="tl-dot"></div>
-                <p class="tl-promoted-tag">↑ Promoted</p>
-                <p class="tl-year">2021</p>
-                <p class="tl-title">CPO &amp; Chief of Staff</p>
-                <p class="tl-detail">Built the methodology and drove the features that moved the key metrics.</p>
-            </div>
-
-            <div class="tl-item">
-                <div class="tl-dot"></div>
-                <p class="tl-year">2021</p>
-                <p class="tl-title">US Expansion</p>
-                <p class="tl-detail">Owned strategy and GTM. $500K ARR in 4 months.</p>
-            </div>
-
-            <div class="tl-item callout">
-                <div class="tl-dot"></div>
-                <p class="tl-year">2022</p>
-                <p class="tl-title">£8M ARR — 50 headcount</p>
-            </div>
-
-            <div class="tl-item">
-                <div class="tl-dot"></div>
-                <p class="tl-year">2025</p>
-                <p class="tl-title">AI Pivot</p>
-                <p class="tl-detail">Company-wide AI sprints cutting ~£300K in annual outsourced costs.</p>
+            <div class="role-item">
+                <p class="role-title">BA Hons History, 2:1</p>
+                <p class="role-meta">UCL · 2013</p>
             </div>
 
         </div>
